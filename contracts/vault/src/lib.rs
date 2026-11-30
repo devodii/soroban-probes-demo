@@ -13,6 +13,7 @@ enum Key {
 pub enum Error {
     NotPositive = 1,
     NotEnough = 2,
+    AlreadyInitialised = 3,
 }
 
 #[contract]
@@ -22,6 +23,9 @@ pub struct Vault;
 impl Vault {
     pub fn initialize(env: Env, admin: Address) {
         admin.require_auth();
+        if env.storage().instance().has(&Key::Admin) {
+            panic_with_error!(&env, Error::AlreadyInitialised);
+        }
         env.storage().instance().set(&Key::Admin, &admin);
     }
 
