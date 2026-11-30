@@ -35,6 +35,12 @@ impl Vault {
         env.storage().persistent().set(&key, &(balance + amount));
     }
 
+    pub fn quick_deposit(env: Env, user: Address, amount: i128) {
+        let key = Key::Balance(user);
+        let balance: i128 = env.storage().persistent().get(&key).unwrap_or(0);
+        env.storage().persistent().set(&key, &(balance + amount));
+    }
+
     pub fn withdraw(env: Env, user: Address, amount: i128) {
         user.require_auth();
         let key = Key::Balance(user);
