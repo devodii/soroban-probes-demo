@@ -20,6 +20,6 @@ jobs:
           version: 30.0.1
       - run: rustup update stable && rustup target add wasm32v1-none
       - run: stellar contract build
-      - uses: devodii/soroban-audit-probes@f887db3ae591b01616db4c502c5ca9b6d06dd969 # v0.1.1
+      - uses: devodii/soroban-audit-probes@8beeffd02e2af001cae05c1ca29af7266d75f878 # v0.1.2
         with:
           fail-on: flagged
